@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>종말에도 그대들에게 여명을 | ARK ARCHIVE</title>
+  <meta name="description" content="기계 군단에 무너진 세계, 오래된 함선 아크호를 거점 삼아 살아남은 이들을 깨우고 인류의 거점을 되찾는다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-accent="satsuki">
+
+  <!-- 배경 잿빛 눈발 & 여명 불씨 캔버스 -->
+  <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- 상단 여명 진행률 표시줄 (스크롤할수록 새벽빛이 차오름) -->
+  <div class="dawn-progress-track" aria-hidden="true">
+    <div class="dawn-progress-bar" id="dawnProgressBar"></div>
+  </div>
+
+  <!-- 상단 전술 내비게이션 바 -->
+  <header class="ark-header" id="arkHeader">
+    <div class="ark-header-inner">
+      <a href="#hero" class="ark-brand" aria-label="맨 위로 이동">
+        <img src="images/logo/logo_light.png" alt="종말에도 그대들에게 여명을" class="ark-brand-logo">
+        <span class="ark-sys-tag">ARK-OS // DAWN</span>
+      </a>
+
+      <nav class="ark-nav" id="arkNav" aria-label="주요 구역 메뉴">
+        <a href="#world" class="ark-nav-link"><span class="nav-code">01</span>세계관</a>
+        <a href="#vision" class="ark-nav-link"><span class="nav-code">02</span>게임소개</a>
+        <a href="#trailer" class="ark-nav-link"><span class="nav-code">03</span>트레일러</a>
+        <a href="#archive" class="ark-nav-link"><span class="nav-code">04</span>갤러리</a>
+        <a href="#roadmap" class="ark-nav-link"><span class="nav-code">05</span>로드맵</a>
+        <a href="#comms" class="ark-nav-link"><span class="nav-code">06</span>소식·정보</a>
+      </nav>
+
+      <div class="ark-header-tools">
+        <span class="dawn-meter" id="dawnMeter" title="여명 도달률">DAWN 00%</span>
+        <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-skip>
+          <button type="button" class="lang-btn" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
+        </div>
+        <button
+          type="button"
+          class="ark-burger"
+          id="arkBurger"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          aria-controls="arkNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         HERO : 폐허의 하늘과 첫 여명
+         ===================================================== -->
+    <section id="hero" class="hero-stage">
+      <div class="hero-backdrop" id="heroBackdrop">
+        <img
+          src="images/keyart/keyart_main.jpg"
+          alt="종말에도 그대들에게 여명을 대표 원화"
+          class="hero-keyart"
+        >
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-dawn-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-hud-frame" aria-hidden="true">
+        <span class="hud-corner tl"></span>
+        <span class="hud-corner tr"></span>
+        <span class="hud-corner bl"></span>
+        <span class="hud-corner br"></span>
+        <span class="hud-coord">SECTOR // ARK-01 SURFACE RECON</span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>장비 수집형 로그라이트 RPG</span>
+          </div>
+
+          <h1 class="hero-logo-wrap">
+            <img
+              src="images/logo/logo_light.png"
+              alt="종말에도 그대들에게 여명을"
+              class="hero-logo"
+            >
+          </h1>
+
+          <p class="hero-synopsis">
+            기계 군단에 무너진 세계, 오래된 함선 <strong>아크호</strong>를 거점 삼아
+            살아남은 이들을 깨우고 인류의 거점을 되찾는다.
+          </p>
+
+          <div class="hero-genre-pills" aria-label="게임 구성 요소">
+            <span>동료 지휘·거점 방어</span>
+            <span>장비 파밍</span>
+            <span>비주얼노벨 스토리</span>
+            <span>JRPG식 연출</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#trailer" class="cta-btn cta-primary" id="heroTrailerBtn">
+              <span class="cta-play-ring" aria-hidden="true">▶</span>
+              <span>오프닝 트레일러</span>
+            </a>
+            <a href="#squad" class="cta-btn cta-ghost">
+              <span>캐릭터 보기</span>
+            </a>
+            <a href="#roadmap" class="cta-btn cta-minimal">
+              <span>개발 현황</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#world" class="scroll-cue" aria-label="세계관 구역으로 스크롤">
+        <span class="scroll-cue-label">ARK LOG DECRYPT</span>
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
+
+    <!-- =====================================================
+         01. WORLD : 아크호 외부 관측창 (루프 영상 + 세계관 기록)
+         ===================================================== -->
+    <section id="world" class="section world-stage">
+      <div class="world-viewport">
+        <img class="world-loop-video" src="images/keyart/world_bg.jpg" alt="" aria-hidden="true">
+        <div class="world-scanlines" aria-hidden="true"></div>
+        <div class="world-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="container world-content">
+        <div class="sec-label reveal">
+          <span class="sec-num">01 // WORLDVIEW</span>
+          <span class="sec-rule"></span>
+          <span class="sec-tag">ARCHIVE RECORD</span>
+        </div>
+
+        <blockquote class="world-quote reveal">
+          <p class="world-lead">
+            전쟁이 끝난 뒤 세상은 기계 군단의 것이 되었다.
+          </p>
+          <p class="world-body">
+            남은 이들은 낡은 함선 <em>아크호</em>에 몸을 숨긴 채,
+            폐허 곳곳에 잠들어 있는 냉동수면 캡슐을 찾아 나선다.<br>
+            깨어난 한 사람과 함께, 끝난 세계에 다시 여명을 맞이하기 위한 싸움이 시작된다.
+          </p>
+        </blockquote>
+
+        <div class="world-pillars reveal">
+          <div class="world-pillar">
+            <span class="pillar-code">PHASE I</span>
+            <h3>기계 군단의 세상</h3>
+            <p>전쟁 이후 인류의 터전을 점령한 기계 군단과 끝없는 폐허.</p>
+          </div>
+          <div class="world-pillar">
+            <span class="pillar-code">PHASE II</span>
+            <h3>아크호</h3>
+            <p>살아남은 이들이 몸을 숨기고 시설을 복원하며 출격을 준비하는 최후의 거점.</p>
+          </div>
+          <div class="world-pillar">
+            <span class="pillar-code">PHASE III</span>
+            <h3>냉동수면 캡슐 탐색</h3>
+            <p>폐허 곳곳에 잠든 생존자들을 깨우고 인류의 거점을 되찾는 여명의 작전.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         02. VISION : 이 게임이 하려는 것
+         ===================================================== -->
+    <section id="vision" class="section vision-stage">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-label">
+            <span class="sec-num">02 // ABOUT THE GAME</span>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">WHY THIS GAME</span>
+          </div>
+          <h2 class="sec-title">끝난 세계에, 다시 새벽을</h2>
+          <p class="vision-lead">
+            「종말에도 그대들에게 여명을」은 이야기와 동료가 있는 장비 수집형 로그라이트 RPG입니다.
+            출격할 때마다 전장과 성장이 달라지고, 그 싸움의 이유는 이야기와 함께 싸우는 동료들에게 있습니다.
+          </p>
+        </div>
+
+        <div class="vision-grid reveal">
+          <article class="vision-card">
+            <span class="pillar-code">PILLAR 01</span>
+            <h3>지휘하고 지키는 전략적 RPG</h3>
+            <p>로그라이트 RPG에 동료 지휘와 거점 방어를 더했습니다. 동료에게 엄호와 회수를 지시하고 방어 설비로 거점을 지키는, 지휘와 배치가 힘이 되는 전투를 지향합니다.</p>
+          </article>
+          <article class="vision-card">
+            <span class="pillar-code">PILLAR 02</span>
+            <h3>모으고 싶어지는 장비 파밍</h3>
+            <p>전장에서 얻는 장비마다 등급과 옵션이 다릅니다. 더 좋은 한 점을 찾아 다시 출격하게 되는, 핵 앤 슬래시식 수집의 재미를 담습니다.</p>
+          </article>
+          <article class="vision-card">
+            <span class="pillar-code">PILLAR 03</span>
+            <h3>이야기가 전투의 이유가 된다</h3>
+            <p>비주얼노벨로 인물과 사건을 쌓고, 그 감정을 그대로 들고 전장에 나갑니다. 이 세계에 무슨 일이 있었는지, 곁의 동료가 어떤 사람인지는 싸워 나가며 하나씩 알아 가게 됩니다.</p>
+          </article>
+          <article class="vision-card">
+            <span class="pillar-code">PILLAR 04</span>
+            <h3>JRPG 장르의 새로운 패러다임</h3>
+            <p>애니메이션풍 화면, 스킬 컷인, 주제가가 흐르는 오프닝, 더빙된 대사 같은 JRPG의 연출을 가져옵니다. 다만 턴제 전투와 정해진 진행이라는 고전적인 틀은 따르지 않고, 그 연출을 실시간 로그라이트 전투 위에서 보여 줍니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         03. SQUAD : 탐색대 인사 기록부 (인터랙티브 도시에 & 고배율 원화 뷰어)
+         ===================================================== -->
+    <section id="squad" class="section squad-stage" data-nav="vision">
+      <div class="squad-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-label">
+            <span class="sec-num">02 // SQUAD DOSSIER</span>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">DEMO OPERATIVES</span>
+          </div>
+          <h2 class="sec-title">주요 캐릭터</h2>
+        </div>
+
+        <!-- 캐릭터 선택기 -->
+        <div class="dossier-selector reveal" role="tablist" aria-label="캐릭터 선택">
+          <button type="button" class="operator-tab is-active" role="tab" id="op-tab-seorin" aria-selected="true" aria-controls="op-panel-seorin" data-op="seorin">
+            <span class="op-index">UNIT 01</span>
+            <strong class="op-tab-name">이서린</strong>
+            <span class="op-tab-role">탐색대 선두 · 검</span>
+          </button>
+          <button type="button" class="operator-tab" role="tab" id="op-tab-satsuki" aria-selected="false" aria-controls="op-panel-satsuki" data-op="satsuki" tabindex="-1">
+            <span class="op-index">UNIT 02</span>
+            <strong class="op-tab-name">사츠키</strong>
+            <span class="op-tab-role">저격수 · 저격 소총</span>
+          </button>
+          <button type="button" class="operator-tab" role="tab" id="op-tab-plerin" aria-selected="false" aria-controls="op-panel-plerin" data-op="plerin" tabindex="-1">
+            <span class="op-index">UNIT 03</span>
+            <strong class="op-tab-name">플레린</strong>
+            <span class="op-tab-role">중화기 · 막내</span>
+          </button>
+          <button type="button" class="operator-tab" role="tab" id="op-tab-harin" aria-selected="false" aria-controls="op-panel-harin" data-op="harin" tabindex="-1">
+            <span class="op-index">UNIT 04</span>
+            <strong class="op-tab-name">윤하린</strong>
+            <span class="op-tab-role">쌍권총</span>
+          </button>
+          <button type="button" class="operator-tab" role="tab" id="op-tab-elysia" aria-selected="false" aria-controls="op-panel-elysia" data-op="elysia" tabindex="-1">
+            <span class="op-index">UNIT 05</span>
+            <strong class="op-tab-name">엘리시아</strong>
+            <span class="op-tab-role">드론</span>
+          </button>
+        </div>
+
+        <div class="dossier-deck reveal">
+          <article class="dossier-card char-card is-active" id="op-panel-seorin" role="tabpanel" aria-labelledby="op-tab-seorin">
+            <figure class="char-pose">
+              <img src="images/characters/seorin_pose.jpg" alt="이서린" loading="lazy">
+            </figure>
+            <div class="char-side">
+              <div class="dossier-profile">
+                <div class="dossier-stamp">SQUAD VANGUARD</div>
+                <h3 class="dossier-name">이서린</h3>
+                <p class="dossier-summary">검을 쓰는 탐색대의 선두. 털털하고 무심한 듯 동료를 챙긴다. 술을 좋아한다.</p>
+                <dl class="dossier-specs">
+                  <div><dt>무장</dt><dd>검</dd></div>
+                  <div><dt>포지션</dt><dd>탐색대의 선두</dd></div>
+                  <div><dt>성향 · 기호</dt><dd>털털하고 무심한 듯 동료를 챙김 · 술 애호가</dd></div>
+                </dl>
+              </div>
+              <div class="char-clip">
+                <video class="char-video" src="video/chars/seorin_idle.mp4" loop muted playsinline preload="metadata" controls></video>
+                <div class="char-clip-tabs">
+                  <button type="button" class="clip-btn is-active" data-clip="video/chars/seorin_idle.mp4" data-loop="1">대기 영상</button>
+                  <button type="button" class="clip-btn" data-clip="video/chars/seorin_ult.mp4">궁극기 컷신</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card char-card" id="op-panel-satsuki" role="tabpanel" aria-labelledby="op-tab-satsuki" hidden>
+            <figure class="char-pose">
+              <img src="images/characters/satsuki_pose.jpg" alt="사츠키" loading="lazy">
+            </figure>
+            <div class="char-side">
+              <div class="dossier-profile">
+                <div class="dossier-stamp">SNIPER</div>
+                <h3 class="dossier-name">사츠키</h3>
+                <p class="dossier-summary">저격 소총을 쓰는 저격수. 차분하고 정중한 존댓말, 판단이 빠르다. 책을 좋아한다.</p>
+                <dl class="dossier-specs">
+                  <div><dt>무장</dt><dd>저격 소총</dd></div>
+                  <div><dt>포지션</dt><dd>저격수</dd></div>
+                  <div><dt>성향 · 기호</dt><dd>차분하고 정중한 존댓말, 빠른 판단 · 독서 애호가</dd></div>
+                </dl>
+              </div>
+              <div class="char-clip">
+                <video class="char-video" src="video/chars/satsuki_idle.mp4" loop muted playsinline preload="metadata" controls></video>
+                <div class="char-clip-tabs">
+                  <button type="button" class="clip-btn is-active" data-clip="video/chars/satsuki_idle.mp4" data-loop="1">대기 영상</button>
+                  <button type="button" class="clip-btn" data-clip="video/chars/satsuki_ult.mp4">궁극기 컷신</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card char-card" id="op-panel-plerin" role="tabpanel" aria-labelledby="op-tab-plerin" hidden>
+            <figure class="char-pose">
+              <img src="images/characters/plerin_pose.jpg" alt="플레린" loading="lazy">
+            </figure>
+            <div class="char-side">
+              <div class="dossier-profile">
+                <div class="dossier-stamp">HEAVY WEAPONS</div>
+                <h3 class="dossier-name">플레린</h3>
+                <p class="dossier-summary">중화기를 다루는 밝고 장난기 많은 막내. 무기를 좋아한다.</p>
+                <dl class="dossier-specs">
+                  <div><dt>무장</dt><dd>중화기</dd></div>
+                  <div><dt>포지션</dt><dd>탐색대의 막내 · 화력 담당</dd></div>
+                  <div><dt>성향 · 기호</dt><dd>밝고 장난기 많은 성격 · 무기 애호가</dd></div>
+                </dl>
+              </div>
+              <div class="char-clip">
+                <video class="char-video" src="video/chars/plerin_idle.mp4" loop muted playsinline preload="metadata" controls></video>
+                <div class="char-clip-tabs">
+                  <button type="button" class="clip-btn is-active" data-clip="video/chars/plerin_idle.mp4" data-loop="1">대기 영상</button>
+                  <button type="button" class="clip-btn" data-clip="video/chars/plerin_ult.mp4">궁극기 컷신</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card char-card" id="op-panel-harin" role="tabpanel" aria-labelledby="op-tab-harin" hidden>
+            <figure class="char-pose">
+              <img src="images/characters/harin_pose.jpg" alt="윤하린" loading="lazy">
+            </figure>
+            <div class="char-side">
+              <div class="dossier-profile">
+                <div class="dossier-stamp">DUAL PISTOLS</div>
+                <h3 class="dossier-name">윤하린</h3>
+                <p class="dossier-summary">쌍권총을 쓰는 대원. 당근을 좋아한다.</p>
+                <dl class="dossier-specs">
+                  <div><dt>무장</dt><dd>쌍권총</dd></div>
+                  <div><dt>포지션</dt><dd>근거리 사격</dd></div>
+                  <div><dt>성향 · 기호</dt><dd>당근 애호가</dd></div>
+                </dl>
+              </div>
+              <div class="char-clip">
+                <video class="char-video" src="video/chars/harin_ult.mp4" muted playsinline preload="metadata" controls></video>
+                <div class="char-clip-tabs">
+                  <button type="button" class="clip-btn is-active" data-clip="video/chars/harin_ult.mp4">궁극기 컷신</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card char-card" id="op-panel-elysia" role="tabpanel" aria-labelledby="op-tab-elysia" hidden>
+            <figure class="char-pose">
+              <img src="images/characters/elysia_pose.jpg" alt="엘리시아" loading="lazy">
+            </figure>
+            <div class="char-side">
+              <div class="dossier-profile">
+                <div class="dossier-stamp">DRONE OPERATOR</div>
+                <h3 class="dossier-name">엘리시아</h3>
+                <p class="dossier-summary">드론을 다루는 전 AI 연구원. 확률과 도박을 좋아하고, 자극이 없으면 지루해한다.</p>
+                <dl class="dossier-specs">
+                  <div><dt>무장</dt><dd>드론</dd></div>
+                  <div><dt>포지션</dt><dd>지원 · 드론 운용</dd></div>
+                  <div><dt>성향 · 기호</dt><dd>확률과 도박 애호가</dd></div>
+                </dl>
+              </div>
+              <div class="char-clip">
+                <video class="char-video" src="video/chars/elysia_ult.mp4" muted playsinline preload="metadata" controls></video>
+                <div class="char-clip-tabs">
+                  <button type="button" class="clip-btn is-active" data-clip="video/chars/elysia_ult.mp4">궁극기 컷신</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         03. SYSTEMS : 전술 지휘 & 아크호 시스템 (전술 벡터 HUD 카드)
+         ===================================================== -->
+    <section id="systems" class="section systems-stage" data-nav="vision">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-label">
+            <span class="sec-num">02 // CORE SYSTEMS</span>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">TACTICAL &amp; HUB</span>
+          </div>
+          <h2 class="sec-title">전투와 아크호의 일상</h2>
+        </div>
+
+        <div class="bento-grid reveal">
+          <!-- 01 분대 전투 (와이드 메인 카드) -->
+          <article class="bento-card bento-wide">
+            <div class="bento-top">
+              <span class="bento-id">SYS-01 // SQUAD COMMAND</span>
+              <svg class="bento-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="13" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="11" cy="34" r="4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="37" cy="34" r="4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <path d="M20 17 L13 30 M28 17 L35 30 M16 34 H32" stroke="currentColor" stroke-width="1.4" opacity="0.7"/>
+              </svg>
+            </div>
+            <h3>분대 전투</h3>
+            <p>대원 한 명을 직접 조작하고 두 동료는 AI가 함께 싸운다. 지휘 메뉴로 동료에게 명령을 내리고, 전장에 타워를 세워 거점을 지킨다.</p>
+            <ul class="command-list">
+              <li><strong>동료 엄호</strong><span>동료가 조작 대원 곁에서 함께 싸운다.</span></li>
+              <li><strong>동료 회수</strong><span>동료가 전장의 보급과 전리품을 거둬 온다.</span></li>
+              <li><strong>동료 방어</strong><span>동료가 거점에 남아 지킨다.</span></li>
+              <li><strong>타워 설치</strong><span>방어 타워를 세워 밀려오는 적을 막는다.</span></li>
+            </ul>
+          </article>
+
+          <!-- 02 매번 다른 전장 -->
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-id">SYS-02 // ROGUELITE</span>
+              <svg class="bento-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="28" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="18" y="28" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M20 14 H28 M14 20 L21 28 M34 20 L27 28" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </div>
+            <h3>매번 다른 전장</h3>
+            <p>
+              전투마다 상자·보급·적 증원이 달라지는 로그라이트 방식.
+            </p>
+          </article>
+
+          <!-- 03 스토리 -->
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-id">SYS-03 // NARRATIVE &amp; VOICE</span>
+              <svg class="bento-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M8 24 V24 M14 16 V32 M20 10 V38 M26 18 V30 M32 12 V36 M38 20 V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>스토리</h3>
+            <p>
+              비주얼노벨로 펼쳐지는 이야기와 더빙된 대사.
+            </p>
+          </article>
+
+          <!-- 04 아크호 거점 (와이드 카드 + 함내 고양이 인터랙션) -->
+          <article class="bento-card bento-wide bento-ark">
+            <div class="bento-top">
+              <span class="bento-id">SYS-04 // BASESHIP 'ARK'</span>
+              <svg class="bento-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 30 L24 12 L42 30 L36 36 H12 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="24" cy="26" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <h3>아크호</h3>
+            <p>전투가 끝나면 아크호로 돌아온다.</p>
+            <ul class="command-list">
+              <li><strong>사이드 스토리</strong><span>다섯 히로인과 시간을 보내며 저마다 숨겨 둔 비밀스러운 이야기를 알아 간다.</span></li>
+              <li><strong>전투 전 정비</strong><span>함내 시설을 복원하고 장비·스킬·소모품을 갖춰, 다음 출격에는 더 강해져서 나간다.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         04. TRAILER : 오프닝 트레일러 시네마 스테이지 (자동 재생 금지 + 암전 집중 모드)
+         ===================================================== -->
+    <section id="trailer" class="section trailer-stage">
+      <div class="cinema-dim-backdrop" id="cinemaDimBackdrop" aria-hidden="true"></div>
+
+      <div class="container trailer-container">
+        <div class="trailer-head reveal">
+          <div>
+            <div class="sec-label">
+              <span class="sec-num">03 // TRAILERS</span>
+              <span class="sec-rule"></span>
+              <span class="sec-tag">720P ARCHIVE</span>
+            </div>
+            <h2 class="sec-title">트레일러</h2>
+          </div>
+
+          <button type="button" class="cinema-toggle-btn" id="cinemaToggleBtn" aria-pressed="false" data-i18n-skip>
+            <span>◐ 주변 어둡게 (집중 모드)</span>
+          </button>
+        </div>
+
+        <div class="trailer-tabs reveal" role="tablist" aria-label="영상 선택">
+          <button type="button" class="trailer-tab is-active" data-src="video/opening_720p.mp4" data-poster="images/keyart/opening_poster.jpg">오프닝 영상</button>
+          <button type="button" class="trailer-tab" data-src="video/ending_normal_720p.mp4" data-poster="images/keyart/ending_poster.jpg">노말 엔딩 영상</button>
+          <button type="button" class="trailer-tab" disabled>게임 트레일러 <small>준비 중</small></button>
+        </div>
+
+        <div class="cinema-player-shell reveal" id="cinemaShell">
+          <video
+            id="openingVideo"
+            class="opening-video"
+            src="video/opening_720p.mp4"
+            poster="images/keyart/opening_poster.jpg"
+            controls
+            playsinline
+            preload="metadata"
+          ></video>
+
+          <button
+            type="button"
+            class="cinema-play-overlay"
+            id="cinemaPlayBtn"
+            aria-label="영상 재생"
+          >
+            <span class="cinema-play-circle">
+              <span class="cinema-play-triangle" aria-hidden="true"></span>
+            </span>
+            <span class="cinema-play-caption">PLAY</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         05. VISUAL ARCHIVE : 필터형 시각 기록 보관소 + 라이트박스
+         ===================================================== -->
+    <section id="archive" class="section archive-stage">
+      <div class="container">
+        <div class="archive-top-row reveal">
+          <div>
+            <div class="sec-label">
+              <span class="sec-num">04 // VISUAL ARCHIVE</span>
+              <span class="sec-rule"></span>
+              <span class="sec-tag">GALLERY</span>
+            </div>
+            <h2 class="sec-title">갤러리</h2>
+          </div>
+
+          <div class="archive-filters" role="group" aria-label="갤러리 분류 필터">
+            <button type="button" class="filter-chip is-active" data-filter="all">전체</button>
+            <button type="button" class="filter-chip" data-filter="keyart">원화 · 타이틀</button>
+            <button type="button" class="filter-chip" data-filter="screen">게임 화면</button>
+          </div>
+        </div>
+
+        <!--
+          [스크린샷 추가 안내]
+          images/screens/ 폴더에 게임 스크린샷을 넣으신 뒤,
+          아래 주석 예시처럼 data-category="screen" 으로 <li> 한 줄만 추가하면
+          '전체' 및 '인게임 화면' 탭과 라이트박스에 자동으로 연결됩니다.
+        -->
+        <ul class="archive-grid reveal" id="archiveGrid">
+          <li class="archive-item" data-category="keyart">
+            <img src="images/keyart/title_art.jpg" alt="타이틀 화면 원화">
+            <div class="archive-caption">
+              <span>KEY ART // 01</span>
+              <strong>타이틀 화면 원화</strong>
+            </div>
+          </li>
+
+          <li class="archive-item" data-category="keyart">
+            <img src="images/keyart/keyart_main.jpg" alt="대표 키아트 원화">
+            <div class="archive-caption">
+              <span>KEY ART // 02</span>
+              <strong>대표 원화</strong>
+            </div>
+          </li>
+
+          <!-- [인게임 스크린샷 추가 예시] -->
+          <!--
+          <li class="archive-item" data-category="screen">
+            <img src="images/screens/screen_01.jpg" alt="전투 화면 1">
+            <div class="archive-caption">
+              <span>SCREEN // 01</span>
+              <strong>분대 전투 화면</strong>
+            </div>
+          </li>
+          -->
+        </ul>
+
+        <!-- 인게임 화면이 아직 없을 때 '인게임 화면' 필터 선택 시 표시되는 안내 -->
+        <div class="archive-empty" id="archiveEmpty" hidden>
+          <p class="empty-code">NO SIGNAL // SCREENSHOT ARCHIVE</p>
+          <p class="empty-desc">
+            게임 스크린샷을 준비하고 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         07. ROADMAP : 개발 현황과 출시까지의 길
+         ===================================================== -->
+    <section id="roadmap" class="section roadmap-stage">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-label">
+            <span class="sec-num">05 // DEVELOPMENT LOG</span>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">ROADMAP</span>
+          </div>
+          <h2 class="sec-title">개발 현황과 로드맵</h2>
+          <p class="vision-lead">프롤로그부터 스테이지 4까지 플레이할 수 있고, 지금은 데모의 완성도를 올리고 있습니다. 2027년 안에 PC로 출시하는 것이 목표입니다.</p>
+        </div>
+
+        <div class="rm-chart reveal">
+          <h3 class="rm-title">월별 일정 <small>2026년 12월 ~ 2027년 12월 · 항목을 누르면 자세한 작업 내용이 나옵니다 · 계획이며 진행에 따라 바뀔 수 있습니다</small></h3>
+          <div class="rm-scroll">
+            <div class="rm-row rm-head">
+              <div class="rm-label"><span class="rm-nowtag">● 현재: 2026년 12월</span></div>
+              <div class="rm-lane"><span class="rm-month is-now"><em>2026</em>12월</span><span class="rm-month"><em>2027</em>1월</span><span class="rm-month">2월</span><span class="rm-month">3월</span><span class="rm-month">4월</span><span class="rm-month">5월</span><span class="rm-month">6월</span><span class="rm-month">7월</span><span class="rm-month">8월</span><span class="rm-month">9월</span><span class="rm-month">10월</span><span class="rm-month">11월</span><span class="rm-month">12월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open is-active" data-rm="0" aria-expanded="true">데모 플레이 구간 완성</button>
+              <div class="rm-lane"><span class="rm-bar is-now" style="grid-column:1/4">12월 ~ 2월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="1" aria-expanded="false">시스템 개선</button>
+              <div class="rm-lane"><span class="rm-bar is-now" style="grid-column:1/4">12월 ~ 2월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="2" aria-expanded="false">스토리 개선</button>
+              <div class="rm-lane"><span class="rm-bar is-now" style="grid-column:1/8">12월 ~ 6월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="3" aria-expanded="false">게임 홍보</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:2/14">1월 ~ 12월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="4" aria-expanded="false">게임 아트 개선</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:4/9">3월 ~ 7월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="5" aria-expanded="false">스테이지 볼륨 완성</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:5/13">4월 ~ 11월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="6" aria-expanded="false">상점 페이지와 공개 데모</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:6/8">5월 ~ 6월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="7" aria-expanded="false">데모 피드백 개선</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:6/14">5월 ~ 12월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="8" aria-expanded="false">현지화 외주 검수</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:7/13">6월 ~ 11월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="9" aria-expanded="false">게임 테스트</button>
+              <div class="rm-lane"><span class="rm-bar" style="grid-column:9/13">8월 ~ 11월</span></div>
+            </div>
+            <div class="rm-row">
+              <button type="button" class="rm-label rm-open" data-rm="10" aria-expanded="false">정식 출시 준비</button>
+              <div class="rm-lane"><span class="rm-bar is-goal" style="grid-column:11/14">10월 ~ 12월</span></div>
+            </div>
+          </div>
+          <div class="rm-detail" data-rm="0">
+            <h4>데모 플레이 구간 완성 <small>2026년 12월 ~ 2027년 2월</small></h4>
+            <ul><li>스테이지 2 맵 개선</li><li>스테이지 3·4 음향과 연출 다듬기</li><li>메인 스토리 대본 확정과 AI 더빙 작업</li><li>스킬 연출과 타격감 개선</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="1" hidden>
+            <h4>시스템 개선 <small>2026년 12월 ~ 2027년 2월</small></h4>
+            <ul><li>전투, 상점 등 시스템 개선</li><li>GUI 개편</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="2" hidden>
+            <h4>스토리 개선 <small>2026년 12월 ~ 2027년 6월</small></h4>
+            <ul><li>메인 스토리, 사이드 스토리 개선</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="3" hidden>
+            <h4>게임 홍보 <small>2027년 1월 ~ 2027년 12월</small></h4>
+            <ul><li>유튜브 채널 개설</li><li>디스코드 개설</li><li>게임 트레일러 제작</li><li>유튜브, 커뮤니티를 통한 홍보</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="4" hidden>
+            <h4>게임 아트 개선 <small>2027년 3월 ~ 2027년 7월</small></h4>
+            <ul><li>스킬 이펙트 개선</li><li>3D 애니메이션 개선</li><li>원화 검수와 리메이크</li><li>아이템 리빌딩</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="5" hidden>
+            <h4>스테이지 볼륨 완성 <small>2027년 4월 ~ 2027년 11월</small></h4>
+            <ul><li>노말 14개 스테이지</li><li>하드 11개 스테이지</li><li>적·보스·맵 제작</li><li>배경음악과 효과음</li><li>전체 분량 AI 더빙</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="6" hidden>
+            <h4>상점 페이지와 공개 데모 <small>2027년 5월 ~ 2027년 6월</small></h4>
+            <ul><li>Steam·STOVE 상점 페이지 공개</li><li>누구나 해 볼 수 있는 공개 데모</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="7" hidden>
+            <h4>데모 피드백 개선 <small>2027년 5월 ~ 2027년 12월</small></h4>
+            <ul><li>공개 데모에서 받은 의견을 게임에 반영</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="8" hidden>
+            <h4>현지화 외주 검수 <small>2027년 6월 ~ 2027년 11월</small></h4>
+            <ul><li>13개 언어 번역 검수 외주 (예정)</li><li>AI 번역은 그때그때 먼저 진행 (영어 포함)</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="9" hidden>
+            <h4>게임 테스트 <small>2027년 8월 ~ 2027년 11월</small></h4>
+            <ul><li>플레이 테스트와 밸런스 조정</li><li>최적화 작업</li></ul>
+          </div>
+          <div class="rm-detail" data-rm="10" hidden>
+            <h4>정식 출시 준비 <small>2027년 10월 ~ 2027년 12월</small></h4>
+            <ul><li>게임물 등급 분류</li><li>상점 심사</li><li>도전 과제</li><li>게임패드 지원</li><li>PC (Steam, STOVE) 정식 출시 (12월 목표)</li></ul>
+          </div>
+        </div>
+
+        <div class="rm-status reveal">
+          <span class="roadmap-state">플레이 가능 · 미완성</span>
+          <h3>지금 플레이할 수 있는 것</h3>
+          <ul>
+            <li>프롤로그와 스테이지 1~4를 처음부터 끝까지 플레이 (도심, 리튬 광산, 지하 선로, 달리는 열차)</li>
+            <li>보스전: 헤일, 델타 베스퍼</li>
+            <li>아크호: 시설 복원, 상점, 장비·스킬 장착</li>
+            <li>오프닝 영상과 타이틀곡, 한국어 음성 더빙(일부)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         08. COMMS : 아크호 통신 채널 & 공식 사양표
+         ===================================================== -->
+    <section id="comms" class="section comms-stage">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div class="sec-label">
+            <span class="sec-num">06 // TRANSMISSION &amp; SPECS</span>
+            <span class="sec-rule"></span>
+            <span class="sec-tag">OFFICIAL INFO</span>
+          </div>
+          <h2 class="sec-title">소식·정보</h2>
+        </div>
+
+        <div class="comms-layout reveal">
+          <!-- 프로젝트 사양표 -->
+          <div class="spec-terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot"></span>
+              <span>PROJECT_MANIFEST.DAT</span>
+            </div>
+            <dl class="manifest-list">
+              <div class="manifest-row">
+                <dt>제목</dt>
+                <dd>종말에도 그대들에게 여명을</dd>
+              </div>
+              <div class="manifest-row">
+                <dt>장르</dt>
+                <dd>로그라이트 RPG</dd>
+              </div>
+              <div class="manifest-row">
+                <dt>플랫폼</dt>
+                <!-- [출시처·일정] 확정 시 교체 -->
+                <dd>PC · Steam, STOVE 예정 <span class="sub-note">(2027년 내 출시 목표)</span></dd>
+              </div>
+              <div class="manifest-row">
+                <dt>엔진</dt>
+                <dd>Unity 6</dd>
+              </div>
+              <div class="manifest-row">
+                <dt>개발</dt>
+                <dd>밤새 (Bamsae)</dd>
+              </div>
+            </dl>
+            <div class="presskit">
+              <div class="terminal-bar">
+                <span class="terminal-dot"></span>
+                <span>PRESS_KIT</span>
+              </div>
+              <p class="beacon-intro">기사와 소개 글에 자유롭게 쓸 수 있는 공식 자료입니다.</p>
+              <ul class="presskit-list">
+                <li><a href="images/logo/logo_light.png" target="_blank" rel="noopener">로고 (어두운 배경용)</a></li>
+                <li><a href="images/logo/logo_dark.png" target="_blank" rel="noopener">로고 (밝은 배경용)</a></li>
+                <li><a href="images/keyart/keyart_main.jpg" target="_blank" rel="noopener">대표 원화</a></li>
+                <li><a href="images/keyart/title_art.jpg" target="_blank" rel="noopener">타이틀 화면 원화</a></li>
+                <li><a href="video/opening_720p.mp4" target="_blank" rel="noopener">오프닝 영상</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 소식·연락 비콘 -->
+          <div class="beacon-panel">
+            <div class="terminal-bar">
+              <span class="terminal-dot amber"></span>
+              <span>ARK_COMMS_BEACON</span>
+            </div>
+            <p class="beacon-intro">
+              출시 일정과 데모 소식을 전할 공식 채널을 준비하고 있습니다.
+            </p>
+
+            <!-- [이메일 / SNS / 디스코드 주소] 확정 시 div를 <a href="...">로 바꾸거나 텍스트를 교체하세요 -->
+            <div class="channel-cards">
+              <div class="channel-item">
+                <span class="channel-label">EMAIL</span>
+                <strong class="channel-name">공식 문의 메일</strong>
+                <button type="button" class="channel-link mail-btn" data-u="zpbooster" data-d="gmail.com">메일 보내기</button>
+              </div>
+              <div class="channel-item">
+                <span class="channel-label">SOCIAL</span>
+                <strong class="channel-name">공식 SNS</strong>
+                <a class="channel-link yt-link" href="https://www.youtube.com/@bamsaegames" target="_blank" rel="noopener"><svg class="yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>유튜브 @bamsaegames</span></a>
+              </div>
+              <div class="channel-item">
+                <span class="channel-label">COMMUNITY</span>
+                <strong class="channel-name">공식 디스코드</strong>
+                <span class="badge-pending">준비 중</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 맨 아래 푸터 -->
+  <footer class="ark-footer">
+    <div class="container footer-inner">
+      <img src="images/logo/logo_light.png" alt="종말에도 그대들에게 여명을" class="footer-logo">
+      <p class="footer-copy">© 밤새 (Bamsae). All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 공용 고해상도 라이트박스 뷰어 (캐릭터 시트 & 갤러리 공용) -->
+  <div
+    class="ark-lightbox"
+    id="arkLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="원화 크게 보기"
+    hidden
+  >
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lbCounter">01 / 01</span>
+      <span class="lightbox-title" id="lbTitle"></span>
+      <button type="button" class="lightbox-close-btn" id="lbClose" aria-label="닫기">✕ 닫기</button>
+    </div>
+
+    <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="이전 그림">‹</button>
+    <figure class="lb-stage">
+      <img src="" alt="" id="lbImage" class="lb-image">
+    </figure>
+    <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="다음 그림">›</button>
+  </div>
+
+  <script src="lang/en.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
