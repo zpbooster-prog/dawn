@@ -112,7 +112,7 @@
           <div class="hero-cta-group">
             <a href="#trailer" class="cta-btn cta-primary" id="heroTrailerBtn">
               <span class="cta-play-ring" aria-hidden="true">▶</span>
-              <span>오프닝 트레일러</span>
+              <span>게임 트레일러</span>
             </a>
             <a href="#squad" class="cta-btn cta-ghost">
               <span>캐릭터 보기</span>
@@ -503,13 +503,24 @@
         </div>
 
         <div class="trailer-tabs reveal" role="tablist" aria-label="영상 선택">
-          <button type="button" class="trailer-tab is-active" data-src="video/opening_720p.mp4" data-poster="images/keyart/opening_poster.jpg">오프닝 영상</button>
+          <button type="button" class="trailer-tab is-active" data-youtube="B_M4WLWOqcc">게임 트레일러</button>
+          <button type="button" class="trailer-tab" data-src="video/opening_720p.mp4" data-poster="images/keyart/opening_poster.jpg">오프닝 영상</button>
           <button type="button" class="trailer-tab" data-src="video/ending_normal_720p.mp4" data-poster="images/keyart/ending_poster.jpg">노말 엔딩 영상</button>
-          <button type="button" class="trailer-tab" disabled>게임 트레일러 <small>준비 중</small></button>
         </div>
 
         <div class="cinema-player-shell reveal" id="cinemaShell">
+          <iframe
+            id="ytTrailer"
+            class="yt-trailer"
+            src="https://www.youtube-nocookie.com/embed/B_M4WLWOqcc?rel=0"
+            title="종말에도 그대들에게 여명을 – 게임 트레일러"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
           <video
+            hidden
             id="openingVideo"
             class="opening-video"
             src="video/opening_720p.mp4"
@@ -524,6 +535,7 @@
             class="cinema-play-overlay"
             id="cinemaPlayBtn"
             aria-label="영상 재생"
+            hidden
           >
             <span class="cinema-play-circle">
               <span class="cinema-play-triangle" aria-hidden="true"></span>

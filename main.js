@@ -217,9 +217,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 게임 트레일러(유튜브)와 게임 안 영상(video) 탭 전환
+  const ytTrailer = document.getElementById("ytTrailer");
+  const ytSrc = ytTrailer ? ytTrailer.src : "";
+  const showYoutube = (on) => {
+    if (ytTrailer) {
+      ytTrailer.hidden = !on;
+      if (!on) ytTrailer.src = "about:blank"; else if (ytTrailer.src !== ytSrc) ytTrailer.src = ytSrc;
+    }
+    openingVideo.hidden = on;
+    if (cinemaPlayBtn) cinemaPlayBtn.hidden = on;
+  };
+  document.querySelectorAll(".trailer-tab[data-youtube]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+      openingVideo.pause();
+      cinemaShell.classList.remove("is-playing");
+      showYoutube(true);
+    });
+  });
   document.querySelectorAll(".trailer-tab[data-src]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
+      showYoutube(false);
       openingVideo.pause();
       openingVideo.poster = tab.dataset.poster;
       openingVideo.src = tab.dataset.src;

@@ -1093,6 +1093,19 @@ body.cinema-dimmed .cinema-toggle-btn {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
+.yt-trailer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+}
+
+.yt-trailer[hidden],
+.opening-video[hidden],
+.cinema-play-overlay[hidden] {
+  display: none;
+}
+
 .opening-video {
   width: 100%;
   aspect-ratio: 16 / 9;
