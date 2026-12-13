@@ -234,6 +234,9 @@ document.addEventListener("DOMContentLoaded", () => {
       openingVideo.pause();
       cinemaShell.classList.remove("is-playing");
       showYoutube(true);
+      // Each YouTube tab carries its own video id.
+      const want = "https://www.youtube-nocookie.com/embed/" + tab.dataset.youtube + "?rel=0";
+      if (ytTrailer && ytTrailer.src !== want) ytTrailer.src = want;
     });
   });
   document.querySelectorAll(".trailer-tab[data-src]").forEach((tab) => {
