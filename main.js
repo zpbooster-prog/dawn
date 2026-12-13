@@ -220,11 +220,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // 게임 트레일러(유튜브)와 게임 안 영상(video) 탭 전환
   const ytTrailer = document.getElementById("ytTrailer");
   const ytSrc = ytTrailer ? ytTrailer.src : "";
+  const ytOpenLink = document.getElementById("ytOpenLink");
   const showYoutube = (on) => {
     if (ytTrailer) {
       ytTrailer.hidden = !on;
       if (!on) ytTrailer.src = "about:blank"; else if (ytTrailer.src !== ytSrc) ytTrailer.src = ytSrc;
     }
+    if (ytOpenLink) ytOpenLink.hidden = !on;
     openingVideo.hidden = on;
     if (cinemaPlayBtn) cinemaPlayBtn.hidden = on;
   };
@@ -237,6 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Each YouTube tab carries its own video id.
       const want = "https://www.youtube-nocookie.com/embed/" + tab.dataset.youtube + "?rel=0";
       if (ytTrailer && ytTrailer.src !== want) ytTrailer.src = want;
+      if (ytOpenLink) ytOpenLink.href = "https://youtu.be/" + tab.dataset.youtube;
     });
   });
   document.querySelectorAll(".trailer-tab[data-src]").forEach((tab) => {

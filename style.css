@@ -1815,3 +1815,6 @@ body[data-accent="elysia"] { --op-accent: #4fb8b0; --op-accent-soft: rgba(79, 18
 
 .yt-link { display: inline-flex; align-items: center; gap: 0.5rem; }
 .yt-icon { width: 1.6rem; height: auto; flex: none; }
+
+.yt-open-link{display:inline-block;margin:12px 0 0;font-size:14px;color:var(--gold,#d8a650);text-decoration:underline;text-underline-offset:3px}
+.yt-open-link[hidden]{display:none}

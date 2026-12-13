@@ -283,6 +283,7 @@ window.I18N_DICT.en = {
   "오프닝 영상": "Opening Movie",
   "노말 엔딩 영상": "Normal Ending",
   "게임 트레일러": "Game Trailer",
+  "재생이 안 되면 유튜브에서 보기 ↗": "Not playing? Watch on YouTube ↗",
   "종말에도 그대들에게 여명을 – 게임 트레일러": "Dawn for You, Even at World's End – Game Trailer",
   "한국어·영어 화면과 자막, 키보드·마우스 조작과 첫 전투 조작 안내": "Korean and English text and subtitles, keyboard and mouse controls with a first-battle control guide",
   "유튜브 채널 개설 (완료)": "Open a YouTube channel (done)",
