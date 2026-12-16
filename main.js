@@ -237,10 +237,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ytTrailer && ytTrailer.src !== want) ytTrailer.src = want;
     if (ytOpenLink) ytOpenLink.href = "https://youtu.be/" + id;
   };
-  document.addEventListener("langchange", () => {
-    const tab = document.querySelector(".trailer-tab.is-active[data-youtube-en]");
-    if (tab) loadYoutube(tab);
-  });
+  // The trailer is in Korean, so English pages list and open the English gameplay video first.
+  const trailerTab = document.querySelector(".trailer-tab[data-youtube]");
+  const playTab = document.querySelector(".trailer-tab[data-youtube-en]");
+  let tabPicked = false;
+  document.querySelectorAll(".trailer-tab").forEach((t) => t.addEventListener("click", () => { tabPicked = true; }));
+  const arrangeTabs = () => {
+    const en = window.I18N?.lang === "en";
+    if (en) trailerTab.before(playTab); else trailerTab.after(playTab);
+    if (!tabPicked) {
+      const first = en ? playTab : trailerTab;
+      document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === first));
+      loadYoutube(first);
+    } else if (playTab.classList.contains("is-active")) loadYoutube(playTab);
+  };
+  arrangeTabs(); // i18n.js has already applied the first language by now
+  document.addEventListener("langchange", arrangeTabs);
   document.querySelectorAll(".trailer-tab[data-youtube]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
