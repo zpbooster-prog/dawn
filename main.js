@@ -230,16 +230,24 @@ document.addEventListener("DOMContentLoaded", () => {
     openingVideo.hidden = on;
     if (cinemaPlayBtn) cinemaPlayBtn.hidden = on;
   };
+  // Each YouTube tab carries its own video id, plus an English one where it exists.
+  const loadYoutube = (tab) => {
+    const id = (window.I18N?.lang === "en" && tab.dataset.youtubeEn) || tab.dataset.youtube;
+    const want = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
+    if (ytTrailer && ytTrailer.src !== want) ytTrailer.src = want;
+    if (ytOpenLink) ytOpenLink.href = "https://youtu.be/" + id;
+  };
+  document.addEventListener("langchange", () => {
+    const tab = document.querySelector(".trailer-tab.is-active[data-youtube-en]");
+    if (tab) loadYoutube(tab);
+  });
   document.querySelectorAll(".trailer-tab[data-youtube]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
       openingVideo.pause();
       cinemaShell.classList.remove("is-playing");
       showYoutube(true);
-      // Each YouTube tab carries its own video id.
-      const want = "https://www.youtube-nocookie.com/embed/" + tab.dataset.youtube + "?rel=0";
-      if (ytTrailer && ytTrailer.src !== want) ytTrailer.src = want;
-      if (ytOpenLink) ytOpenLink.href = "https://youtu.be/" + tab.dataset.youtube;
+      loadYoutube(tab);
     });
   });
   document.querySelectorAll(".trailer-tab[data-src]").forEach((tab) => {
