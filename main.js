@@ -245,6 +245,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const arrangeTabs = () => {
     const en = window.I18N?.lang === "en";
     if (en) trailerTab.before(playTab); else trailerTab.after(playTab);
+    // Shares its Korean text with the trailer tab, so the dictionary cannot tell them apart.
+    if (en) document.querySelector("#heroTrailerBtn span:last-child").firstChild.nodeValue = "Watch Gameplay";
     if (!tabPicked) {
       const first = en ? playTab : trailerTab;
       document.querySelectorAll(".trailer-tab").forEach((t) => t.classList.toggle("is-active", t === first));
